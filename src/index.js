@@ -20,6 +20,7 @@ const client = new Client({
 
 let announceChannel = null;
 let checking = false;
+let lastPresenceText = "";
 const warnedSkips = new Set();
 
 function log(message) {
@@ -66,6 +67,24 @@ async function announceLive(result) {
   const message = buildLiveMessage(result, config.mentionEveryone);
   await channel.send(message);
   log(`Duyuru atıldı: ${result.platform} / ${result.displayName || result.sourceName}`);
+}
+
+function updatePresence(liveCount) {
+  if (!client.user) {
+    return;
+  }
+
+  const activityName = liveCount === 0 ? "aktif yayın yok" : `${liveCount} aktif yayın`;
+
+  if (activityName === lastPresenceText) {
+    return;
+  }
+
+  lastPresenceText = activityName;
+  client.user.setPresence({
+    activities: [{ name: activityName, type: ActivityType.Watching }],
+    status: "online"
+  });
 }
 
 async function checkAll(reason = "interval") {
@@ -116,6 +135,7 @@ async function checkAll(reason = "interval") {
     }
 
     saveState(config.statePath, state);
+    updatePresence(liveCount);
     const summary = `Kontrol tamamlandı (${reason}). Yayında: ${liveCount}, duyuru: ${announcedCount}, atlanan: ${skippedCount}, hata: ${errorCount}.`;
     log(summary);
     return summary;

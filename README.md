@@ -8,6 +8,7 @@ Hazır ayarlar:
 - Duyuru kanalı: `1506265235701366804`
 - Mesajda `@everyone` açık
 - Yayıncı listesi: `config/streamers.json`
+- Bot durumu anlık aktif yayın sayısını gösterir: `1 aktif yayın`, `2 aktif yayın` gibi.
 
 ## Kurulum
 
