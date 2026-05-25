@@ -17,8 +17,8 @@ Sonra PowerShell aç.
 cd C:\
 mkdir bots
 cd C:\bots
-git clone https://github.com/VakoranV/ON-A-R.git
-cd ON-A-R
+git clone https://github.com/VakoranV/ON-Air.git ON-Air
+cd ON-Air
 npm install
 ```
 
@@ -59,17 +59,34 @@ Logları görmek için:
 npm run windows:logs
 ```
 
+PM2 ile direkt kurmak istersen:
+
+```powershell
+cd C:\bots
+git clone https://github.com/VakoranV/ON-Air.git ON-Air
+
+cd C:\bots\ON-Air
+npm install
+Copy-Item .env.example .env
+notepad .env
+
+npm install -g pm2
+pm2 start ecosystem.config.cjs
+pm2 save
+pm2 logs on-air-bot
+```
+
 ## 6. Güncelleme
 
 Yeni kod gelirse:
 
 ```powershell
-cd C:\bots\ON-A-R
+cd C:\bots\ON-Air
 git fetch origin
 git reset --hard origin/main
 npm install
 npm run check
-npm run windows:task
+pm2 restart on-air-bot
 ```
 
-Bot zaten çalışıyorsa Görev Zamanlayıcı'dan `ON AIR Discord Bot` görevini yeniden başlatabilirsin.
+Bot zaten PM2 ile çalışıyorsa `pm2 restart on-air-bot` komutunu kullanabilirsin.

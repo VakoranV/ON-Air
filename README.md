@@ -12,8 +12,8 @@ Hazır ayarlar:
 ## Kurulum
 
 ```powershell
-git clone https://github.com/VakoranV/ON-A-R.git
-cd ON-A-R
+git clone https://github.com/VakoranV/ON-Air.git ON-Air
+cd ON-Air
 npm install
 Copy-Item .env.example .env
 notepad .env
@@ -97,6 +97,23 @@ npm install -g pm2
 npm run pm2:start
 npm run pm2:logs
 pm2 save
+```
+
+Direkt VDS'e yapıştırmalık kurulum:
+
+```powershell
+cd C:\bots
+git clone https://github.com/VakoranV/ON-Air.git ON-Air
+
+cd C:\bots\ON-Air
+npm install
+Copy-Item .env.example .env
+notepad .env
+
+npm install -g pm2
+pm2 start ecosystem.config.cjs
+pm2 save
+pm2 logs on-air-bot
 ```
 
 ## Kontrol komutları

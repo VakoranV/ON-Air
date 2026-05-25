@@ -9,9 +9,9 @@
     "check": "node --check src/index.js && node --check src/commands.js && node --check src/config.js && node --check src/doctor.js && node --check src/embed.js && node --check src/http.js && node --check src/platforms/index.js && node --check src/platforms/kick.js && node --check src/platforms/twitch.js && node --check src/platforms/youtube.js && node --check src/stateStore.js && node --check src/streamerStore.js",
     "doctor": "node src/doctor.js",
     "pm2:start": "pm2 start ecosystem.config.cjs",
-    "pm2:restart": "pm2 restart on-air-discord-bot",
-    "pm2:stop": "pm2 stop on-air-discord-bot",
-    "pm2:logs": "pm2 logs on-air-discord-bot",
+    "pm2:restart": "pm2 restart on-air-bot",
+    "pm2:stop": "pm2 stop on-air-bot",
+    "pm2:logs": "pm2 logs on-air-bot",
     "windows:task": "powershell -ExecutionPolicy Bypass -File scripts/install-windows-task.ps1",
     "windows:logs": "powershell -ExecutionPolicy Bypass -File scripts/tail-windows-logs.ps1"
   },

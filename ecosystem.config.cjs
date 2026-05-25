@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: "on-air-discord-bot",
+      name: "on-air-bot",
       script: "src/index.js",
       cwd: __dirname,
       watch: false,
