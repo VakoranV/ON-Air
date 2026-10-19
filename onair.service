@@ -1,0 +1,38 @@
+[Unit]
+Description=ON Air stream announcer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/onair
+EnvironmentFile=/opt/onair/.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/onair/.venv/bin/python bot.py
+Restart=always
+RestartSec=5
+User=onair
+Group=onair
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6
+ReadWritePaths=/opt/onair/data /opt/onair/logs
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target
